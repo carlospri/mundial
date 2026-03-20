@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundial de Fútbol 2026 - Equipos participantes</title>
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a2b2c 0%, #1a4a4c 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        /* Navbar estilo mundial */
+        .navbar {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+        }
+        
+        .navbar-brand i {
+            color: #ffd700;
+            margin-right: 8px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            padding: 120px 0 80px;
+            text-align: center;
+            border-bottom: 4px solid #ffd700;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .hero .badge {
+            background: #ffd700;
+            color: #000;
+            font-weight: 700;
+            padding: 10px 24px;
+            font-size: 1rem;
+        }
+        
+        /* Tarjetas de equipos */
+        .team-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            color: #1e293b;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            background: #fff;
+        }
+        
+        .team-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #0f3b3d;
+        }
+        
+        .team-group {
+            display: inline-block;
+            background: #ffd700;
+            color: #1e293b;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .team-id {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 8px;
+        }
+        
+        /* Grupo Section */
+        .group-section {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+        
+        .group-title {
+            font-size: 2rem;
+            font-weight: 800;
+            border-left: 5px solid #ffd700;
+            padding-left: 20px;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Loader */
+        .loader {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #ffd700;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Estadísticas */
+        .stats-card {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffd700;
+        }
+        
+        footer {
+            background: #0a1a1b;
+            color: #94a3b8;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .group-title { font-size: 1.5rem; }
+            .team-name { font-size: 1.2rem; }
+        }
+        
+        .error-message {
+            background: #dc2626;
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .refresh-btn {
+            background: #ffd700;
+            color: #000;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        
+        .refresh-btn:hover {
+            transform: scale(1.05);
+            background: #fbbf24;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand text-white" href="#">
+            <i class="bi bi-trophy-fill"></i> Mundial 2026
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="#equipos">Equipos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="#grupos">Grupos</a>
+                </li>
+                <li class="nav-item">
+                    <button id="refreshData" class="btn btn-sm refresh-btn ms-3">
+                        <i class="bi bi-arrow-repeat"></i> Actualizar
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <span class="badge mb-3"><i class="bi bi-calendar-event"></i> Junio - Julio 2026</span>
+        <h1 class="text-white">Copa Mundial de la FIFA<br>Canadá · México · Estados Unidos</h1>
+        <p class="lead text-white-50 mt-3">32 selecciones · 48 partidos · Un solo campeón</p>
+        <div class="mt-4">
+            <i class="bi bi-geo-alt-fill text-warning"></i> 16 sedes anfitrionas
+            <span class="mx-2">|</span>
+            <i class="bi bi-people-fill text-warning"></i> 32 equipos participantes
+        </div>
+    </div>
+</section>
+
+<!-- Contenido principal -->
+<main class="container py-5" id="equipos">
+    <!-- Estadísticas dinámicas -->
+    <div class="row mb-5" id="statsContainer">
+        <div class="col-md-4 mb-3">
+            <div class="stats-card">
+                <div class="stats-number" id="totalTeams">--</div>
+                <div>Equipos participantes</div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="stats-card">
+                <div class="stats-number" id="totalGroups">--</div>
+                <div>Grupos</div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="stats-card">
+                <div class="stats-number" id="lastUpdate">--</div>
+                <div>Última actualización</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contenedor donde se mostrarán los equipos agrupados -->
+    <div id="teamsContainer">
+        <div class="text-center py-5">
+            <div class="loader"></div>
+            <p class="mt-3">Cargando equipos del Mundial 2026...</p>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="py-4 mt-5">
+    <div class="container text-center">
+        <p class="mb-0">© 2026 - Mundial de Fútbol | Datos proporcionados por API oficial | Proyecto formativo</p>
+        <small class="text-white-50">FIFA World Cup 2026 - 48 equipos, más emoción que nunca</small>
+    </div>
+</footer>
+
+<script>
+    // Configuración de la API
+    const API_URL = 'https://lmgbxdywuenicuivrxmp.supabase.co/rest/v1/equipos?select=*';
+    const API_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxtZ2J4ZHl3dWVuaWN1aXZyeG1wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwMzM4ODMsImV4cCI6MjA4OTYwOTg4M30.bKSDesoiGfTQVoieWj-d_E2qhJD_riNf_plhnjfNY3k';
+    
+    // Función asíncrona para obtener los equipos usando fetch
+    async function fetchTeams() {
+        const container = document.getElementById('teamsContainer');
+        container.innerHTML = `
+            <div class="text-center py-5">
+                <div class="loader"></div>
+                <p class="mt-3">Cargando equipos del Mundial 2026...</p>
+            </div>
+        `;
+        
+        try {
+            // Realizar la petición a la API con el header de autorización
+            const response = await fetch(API_URL, {
+                method: 'GET',
+                headers: {
+                    'apikey': API_KEY,
+                    'Authorization': `Bearer ${API_KEY}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+            
+            // Verificar si la respuesta fue exitosa
+            if (!response.ok) {
+                throw new Error(`Error HTTP: ${response.status} - ${response.statusText}`);
+            }
+            
+            // Parsear los datos JSON
+            const equipos = await response.json();
+            
+            // Validar que los datos llegaron correctamente
+            if (!equipos || equipos.length === 0) {
+                throw new Error('No se encontraron equipos en la base de datos');
+            }
+            
+            // Actualizar estadísticas
+            updateStats(equipos);
+            
+            // Agrupar equipos por grupo y mostrar
+            displayTeamsByGroup(equipos);
+            
+        } catch (error) {
+            console.error('Error al obtener los datos:', error);
+            // Mostrar mensaje de error amigable
+            container.innerHTML = `
+                <div class="error-message">
+                    <i class="bi bi-exclamation-triangle-fill fs-1"></i>
+                    <h4 class="mt-2">Error al cargar los datos</h4>
+                    <p>${error.message}</p>
+                    <button onclick="fetchTeams()" class="btn btn-warning mt-2">
+                        <i class="bi bi-arrow-repeat"></i> Reintentar
+                    </button>
+                    <p class="mt-3 small">Verifica tu conexión a internet o intenta más tarde.</p>
+                </div>
+            `;
+        }
+    }
+    
+    // Función para actualizar las estadísticas
+    function updateStats(equipos) {
+        const totalTeams = equipos.length;
+        // Obtener grupos únicos
+        const grupos = [...new Set(equipos.map(equipo => equipo.grupo).filter(g => g))];
+        const totalGroups = grupos.length;
+        
+        // Actualizar DOM
+        document.getElementById('totalTeams').textContent = totalTeams;
+        document.getElementById('totalGroups').textContent = totalGroups;
+        
+        // Fecha y hora de última actualización
+        const now = new Date();
+        const fechaStr = `${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()} ${now.getHours()}:${now.getMinutes().toString().padStart(2,'0')}`;
+        document.getElementById('lastUpdate').textContent = fechaStr;
+    }
+    
+    // Función para mostrar los equipos agrupados por grupo
+    function displayTeamsByGroup(equipos) {
+        const container = document.getElementById('teamsContainer');
+        
+        // Agrupar equipos por grupo
+        const grouped = {};
+        equipos.forEach(equipo => {
+            const grupo = equipo.grupo || 'Sin asignar';
+            if (!grouped[grupo]) {
+                grouped[grupo] = [];
+            }
+            grouped[grupo].push(equipo);
+        });
+        
+        // Ordenar grupos alfabéticamente
+        const gruposOrdenados = Object.keys(grouped).sort();
+        
+        // Generar HTML
+        let html = `<div class="text-center mb-4">
+                        <h2 class="text-white">Selecciones participantes</h2>
+                        <p class="text-white-50">${equipos.length} equipos divididos en ${gruposOrdenados.length} grupos</p>
+                    </div>`;
+        
+        // Crear secciones por grupo
+        for (const grupo of gruposOrdenados) {
+            const equiposGrupo = grouped[grupo];
+            // Ordenar equipos alfabéticamente por nombre
+            equiposGrupo.sort((a, b) => a.nombre.localeCompare(b.nombre));
+            
+            html += `
+                <div class="group-section" id="grupo-${grupo}">
+                    <div class="group-title">
+                        Grupo ${grupo}
+                        <span class="badge bg-warning text-dark ms-2">${equiposGrupo.length} equipos</span>
+                    </div>
+                    <div class="row g-4">
+            `;
+            
+            equiposGrupo.forEach(equipo => {
+                html += `
+                    <div class="col-md-6 col-lg-4 col-xl-3">
+                        <div class="team-card" onclick="mostrarDetalleEquipo('${equipo.nombre}', '${equipo.grupo}', ${equipo.id})">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <div class="team-name">${escapeHtml(equipo.nombre)}</div>
+                                    <span class="team-group">Grupo ${equipo.grupo || '?'}</span>
+                                    <div class="team-id">
+                                        <i class="bi bi-hash"></i> ID: ${equipo.id}
+                                    </div>
+                                </div>
+                                <i class="bi bi-shield-shaded fs-2 text-warning opacity-50"></i>
+                            </div>
+                            <div class="mt-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Agregar un mensaje informativo al final
+        html += `
+            <div class="alert alert-info mt-4 text-center" role="alert">
+                <i class="bi bi-info-circle"></i>
+                Los grupos se definen según el sorteo oficial de la FIFA. 
+                ¡Sigue todas las emociones del Mundial 2026!
+            </div>
+        `;
+        
+        container.innerHTML = html;
+    }
+    
+    // Función auxiliar para escapar HTML y prevenir XSS
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+    
+    // Función global para mostrar detalle del equipo (puede ser expandida)
+    window.mostrarDetalleEquipo = function(nombre, grupo, id) {
+        // Usar Bootstrap Toast o alert mejorado
+        const toastContainer = document.createElement('div');
+        toastContainer.className = 'position-fixed bottom-0 end-0 p-3';
+        toastContainer.style.zIndex = '11';
+        toastContainer.innerHTML = `
+            <div class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="toast-header bg-warning">
+                    <strong class="me-auto">${escapeHtml(nombre)}</strong>
+                    <small>Mundial 2026</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                </div>
+                <div class="toast-body">
+                    <i class="bi bi-trophy"></i> <strong>${escapeHtml(nombre)}</strong><br>
+                    Grupo: ${grupo}<br>
+                    ID FIFA: ${id}<br>
+                    Participa en la Copa Mundial 2026
+                </div>
+            </div>
+        `;
+        document.body.appendChild(toastContainer);
+        
+        // Eliminar el toast después de 3 segundos
+        setTimeout(() => {
+            toastContainer.remove();
+        }, 3000);
+    };
+    
+    // Recargar datos manualmente
+    document.getElementById('refreshData')?.addEventListener('click', () => {
+        fetchTeams();
+    });
+    
+    // Inicializar la carga de datos cuando la página esté lista
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchTeams();
+    });
+    
+    // Agregar estilos adicionales para scroll suave
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+
+<!-- Bootstrap JS (para los toasts y componentes) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
